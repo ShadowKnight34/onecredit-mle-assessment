@@ -6,3 +6,6 @@ __pycache__/
 .pyrefly/
 .env
 .DS_Store
+.env.*
+!.env.example
+_check_db.py

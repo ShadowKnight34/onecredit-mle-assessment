@@ -195,3 +195,35 @@ Everything in this repo is synthetic. We generated it for this assessment.
 - Registration numbers use a made-up `SYN-` format, so they can't be mistaken for real Companies Commission of
   Malaysia (SSM) numbers.
 - Your copy is public, so keep secrets, credentials and personal data out of it.
+
+---
+
+## Candidate implementation: running the solution
+
+The solution in `app/` contains a RabbitMQ consumer and a FastAPI recommendation service. For PowerShell on Windows, with Docker Desktop and `uv` installed:
+
+Docker Postgres is published on host port **5433** (container port 5432) so it can run beside an existing PostgreSQL on 5432. The app connects to `postgresql://postgres:postgres@127.0.0.1:5433/companies`.
+
+```powershell
+uv sync
+docker compose up -d --wait
+```
+
+Then use three PowerShell terminals in this directory:
+
+```powershell
+# Terminal 1 — keep running
+uv run python -m app.consumer
+```
+
+```powershell
+# Terminal 2 — replay 2,518 synthetic events
+uv run python -m producer.publish
+```
+
+```powershell
+# Terminal 3 — keep running
+uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+
+Visit <http://127.0.0.1:8000/docs>, and call `GET /companies/SYN-001550/similar?limit=5`. Run `uv run pytest -q` for unit tests. See [`RUN_ME.md`](RUN_ME.md) for additional checks and [`DESIGN.md`](DESIGN.md) for decisions and limitations. The first consumer run downloads the CPU embedding model from Hugging Face; internet access is required.

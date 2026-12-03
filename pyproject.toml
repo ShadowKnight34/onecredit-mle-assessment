@@ -1,11 +1,20 @@
 [project]
 name = "company-recommendation-system"
-version = "0.0.0"
-description = "Turn a company event feed into a similar-companies service with RabbitMQ and pgvector."
+version = "0.1.0"
+description = "OneCredit company recommendation take-home"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-  "aio-pika",
+  "aio-pika>=9.5,<10",
+  "psycopg[binary]>=3.2,<4",
+  "pgvector>=0.4,<1",
+  "fastembed>=0.7,<1",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "pytest>=8,<10",
 ]
 
 [tool.uv]
 package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
